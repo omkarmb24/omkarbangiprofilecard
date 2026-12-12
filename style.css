@@ -1,5 +1,5 @@
 /* ==========================================================
-   Profile card: mobile first, web layout from 768px
+   Profile card: one screen, mobile first, web layout from 768px
    ========================================================== */
 
 :root {
@@ -60,8 +60,8 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
 .app {
   width: 100%;
   max-width: 420px;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: max(20px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
   display: flex;
@@ -71,36 +71,15 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
 .logo {
   display: block;
   height: 34px;
-  margin: 0 auto;
-  max-height: 34px;
-  opacity: 1;
-  transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
-}
-.app[data-screen="0"] .logo { max-height: 0; opacity: 0; margin-bottom: 0; }
-.app[data-screen="1"] .logo { margin-bottom: 14px; }
-
-.screens {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  margin: 0 auto 14px;
 }
 
 .screen {
-  position: absolute;
-  inset: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  overflow-y: auto;
-  scrollbar-width: none;
-  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.35s ease;
 }
-.screen::-webkit-scrollbar { display: none; }
-
-/* Slide between the two mobile screens */
-.app[data-screen="0"] .screen-links { transform: translateY(40px); opacity: 0; pointer-events: none; }
-.app[data-screen="1"] .screen-qr    { transform: translateY(-40px); opacity: 0; pointer-events: none; }
 
 /* ---------- Cards ---------- */
 .card {
@@ -137,24 +116,6 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
   color: var(--muted);
 }
 
-/* ---------- QR ---------- */
-.qr-box {
-  position: relative;
-  background: #fff;
-  border-radius: 16px;
-  padding: 10px;
-  width: 100%;
-  max-width: 300px;
-  margin: 0 auto;
-}
-.qr-img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.qr-logo {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 17%;
-  transform: translate(-50%, -50%);
-}
-
 /* ---------- Buttons ---------- */
 .btn-share {
   display: flex;
@@ -174,18 +135,6 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
 }
 .btn-share:hover { box-shadow: 0 10px 30px rgba(244, 63, 94, 0.45); }
 .btn-share:active { transform: scale(0.98); }
-
-.btn-next {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.btn-next:hover { color: var(--text); }
-.btn-next i { font-size: 10px; }
 
 .btn-share--web { display: none; }
 
@@ -213,26 +162,12 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
   transform: translateY(-2px);
 }
 
-/* ---------- Dots + footer ---------- */
-.dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 0 4px;
-}
-.dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
-  transition: width 0.25s ease, background 0.25s ease;
-}
-.dot.is-active { width: 20px; border-radius: 999px; background: var(--orange); }
-
+/* ---------- Footer ---------- */
 .footer {
   text-align: center;
   font-size: 10px;
   color: var(--muted);
-  padding-top: 8px;
+  padding-top: 14px;
 }
 
 /* ---------- Toast ---------- */
@@ -254,7 +189,7 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* ==========================================================
-   SHORT PHONES: keep screen 2 compact so it fits without scrolling
+   SHORT PHONES: keep everything compact so it fits without scrolling
    ========================================================== */
 @media (max-width: 767px) and (max-height: 700px) {
   .screen { gap: 10px; }
@@ -264,24 +199,22 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
   .link { aspect-ratio: 1 / 0.8; gap: 5px; }
   .link i { font-size: 18px; }
   .btn-share { height: 42px; }
-  .logo { max-height: 28px; height: 28px; }
+  .logo { height: 28px; margin-bottom: 10px; }
 }
 
 /* ==========================================================
-   WEB VIEW (768px and up)
-   One full screen, no scrolling. Everything scales with the
-   window height. The QR screen is hidden on web.
+   WEB VIEW (768px and up): one full screen, no scrolling
    ========================================================== */
 @media (min-width: 768px) {
   html, body { overflow: hidden; }
 
   .app {
-    /* tile size shrinks with window height so the page always fits */
     --tile: clamp(78px, calc((100dvh - 230px) / 3), 150px);
     --gap: clamp(10px, 1.6dvh, 16px);
     max-width: 1100px;
     height: 100vh;
     height: 100dvh;
+    min-height: 0;
     padding: 24px 24px 14px;
     justify-content: center;
     overflow-y: auto;
@@ -289,55 +222,33 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
   }
   .app::-webkit-scrollbar { display: none; }
 
-  .logo,
-  .app[data-screen="0"] .logo,
-  .app[data-screen="1"] .logo {
+  .logo {
     height: clamp(30px, 5dvh, 44px);
-    max-height: none;
-    opacity: 1;
     margin: 0 auto clamp(14px, 3dvh, 28px);
   }
 
-  .screens {
+  .screen {
     flex: 0 0 auto;
-    overflow: visible;
-  }
-
-  .screen { position: static; }
-
-  /* Hide the mobile-only QR screen and pager */
-  .screen-qr,
-  .dots { display: none; }
-
-  /* Undo mobile slide transforms */
-  .app[data-screen] .screen-links {
-    transform: none;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .screen-links {
     display: grid;
     grid-template-columns: calc(var(--tile) * 2.1) auto;
     justify-content: center;
     gap: var(--gap);
-    overflow: visible;
   }
 
-  .profile-card--links {
+  .profile-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 20px;
   }
-  .profile-card--links .avatar {
+  .profile-card .avatar {
     width: clamp(70px, calc(var(--tile) * 0.85), 110px);
     height: clamp(70px, calc(var(--tile) * 0.85), 110px);
     margin-bottom: 12px;
   }
-  .profile-card--links .name { font-size: clamp(20px, calc(var(--tile) * 0.2), 28px); }
-  .profile-card--links .role { font-size: 12px; }
+  .profile-card .name { font-size: clamp(20px, calc(var(--tile) * 0.2), 28px); }
+  .profile-card .role { font-size: 12px; }
 
   .btn-share--mobile { display: none; }
   .btn-share--web {
@@ -369,3 +280,4 @@ button { font: inherit; border: 0; background: none; color: inherit; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+EOF
