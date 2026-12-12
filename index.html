@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your Name | Profile</title>
+  <meta name="description" content="Scan the QR code or open my links." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" id="app">
+
+    <!-- Logo (screen 2 on mobile, always visible on web) -->
+    <img class="logo" id="logo" src="assets/logo.svg" alt="Logo" />
+
+    <div class="screens" id="screens">
+
+      <!-- ============ SCREEN 1: QR (mobile only) ============ -->
+      <section class="screen screen-qr" id="screen-qr" aria-label="QR code">
+        <div class="card profile-card">
+          <img class="avatar" src="assets/profile.svg" alt="Profile photo" />
+          <h1 class="name">Your Name</h1>
+          <p class="role">Product Designer / UI-UX Designer</p>
+        </div>
+
+        <div class="qr-box">
+          <img class="qr-img" src="assets/qr.png" alt="QR code to open this profile" />
+          <img class="qr-logo" src="assets/logo.svg" alt="" />
+        </div>
+
+        <button class="btn-share" type="button" data-share>
+          <i class="fa-solid fa-share-nodes"></i> Share this profile
+        </button>
+        <button class="btn-next" type="button" data-goto="1">
+          View all links <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </section>
+
+      <!-- ============ SCREEN 2: LINKS ============ -->
+      <section class="screen screen-links" id="screen-links" aria-label="Links">
+        <div class="card profile-card profile-card--links">
+          <img class="avatar" src="assets/profile.svg" alt="Profile photo" />
+          <h2 class="name">Your Name</h2>
+          <p class="role">Product Designer / UI-UX Designer</p>
+          <!-- Share button shows here on web only -->
+          <button class="btn-share btn-share--web" type="button" data-share>
+            <i class="fa-solid fa-share-nodes"></i> Share this profile
+          </button>
+        </div>
+
+        <ul class="links">
+          <li><a class="card link" href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a></li>
+          <li><a class="card link" href="https://www.behance.net/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-behance"></i><span>Behance</span></a></li>
+          <li><a class="card link" href="mailto:you@example.com"><i class="fa-solid fa-envelope"></i><span>Email</span></a></li>
+          <li><a class="card link" href="https://www.instagram.com/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a></li>
+          <li><a class="card link" href="https://github.com/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>GitHub</span></a></li>
+          <li><a class="card link" href="https://twitter.com/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-twitter"></i><span>Twitter</span></a></li>
+          <li><a class="card link" href="https://www.youtube.com/@your-username" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a></li>
+          <li><a class="card link" href="https://www.facebook.com/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a></li>
+          <li><a class="card link" href="https://t.me/your-username" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span>Telegram</span></a></li>
+        </ul>
+
+        <!-- Share button shows here on mobile only -->
+        <button class="btn-share btn-share--mobile" type="button" data-share>
+          <i class="fa-solid fa-share-nodes"></i> Share this profile
+        </button>
+      </section>
+    </div>
+
+    <!-- Screen dots (mobile only) -->
+    <div class="dots" id="dots" role="tablist" aria-label="Screens">
+      <button class="dot is-active" type="button" role="tab" aria-label="QR screen" data-goto="0"></button>
+      <button class="dot" type="button" role="tab" aria-label="Links screen" data-goto="1"></button>
+    </div>
+
+    <footer class="footer">© YN @2026</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
